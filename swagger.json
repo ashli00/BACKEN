@@ -1,0 +1,415 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API Help Móvil",
+    "version": "1.0.0",
+    "description": "Documentación interactiva con CRUD completo para todas las entidades"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/api/usuario": {
+      "get": { "tags": ["Usuarios"], "summary": "Obtener la lista de todos los usuarios", "responses": { "200": { "description": "Éxito" } } },
+      "post": {
+        "tags": ["Usuarios"],
+        "summary": "Crear un nuevo usuario",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string", "example": "Carlos" },
+                  "apellido_paterno": { "type": "string", "example": "Pérez" },
+                  "apellido_materno": { "type": "string", "example": "Gómez" },
+                  "matricula": { "type": "string", "example": "20240101" },
+                  "correo": { "type": "string", "example": "carlos.perez@universidad.edu.mx" },
+                  "contrasena": { "type": "string", "example": "pass123" },
+                  "telefono": { "type": "string", "example": "2221111111" },
+                  "fecha_de_nacimiento": { "type": "string", "format": "date", "example": "2003-05-14" },
+                  "id_tipo": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Usuario creado" } }
+      }
+    },
+    "/api/usuario/{id}": {
+      "get": { "tags": ["Usuarios"], "summary": "Buscar un usuario por su ID", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Éxito" } } },
+      "put": {
+        "tags": ["Usuarios"],
+        "summary": "Actualizar datos de un usuario existente",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string", "example": "Carlos Editado" },
+                  "apellido_paterno": { "type": "string", "example": "Pérez" },
+                  "apellido_materno": { "type": "string", "example": "Gómez" },
+                  "matricula": { "type": "string", "example": "20240101" },
+                  "correo": { "type": "string", "example": "carlos.perez@universidad.edu.mx" },
+                  "contrasena": { "type": "string", "example": "pass123" },
+                  "telefono": { "type": "string", "example": "2221111111" },
+                  "fecha_de_nacimiento": { "type": "string", "format": "date", "example": "2003-05-14" },
+                  "id_tipo": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Usuario actualizado" } }
+      },
+      "delete": { "tags": ["Usuarios"], "summary": "Eliminar un usuario por su ID", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Usuario eliminado" } } }
+    },
+    "/api/conductor": {
+      "get": { "tags": ["Conductores"], "summary": "Obtener conductores", "responses": { "200": { "description": "Éxito" } } },
+      "post": {
+        "tags": ["Conductores"],
+        "summary": "Crear un nuevo conductor",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "numero_de_licencia": { "type": "string", "example": "LIC-PUE-98765" },
+                  "id_usuario": { "type": "integer", "example": 2 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Conductor creado" } }
+      }
+    },
+    "/api/conductor/{id}": {
+      "get": { "tags": ["Conductores"], "summary": "Buscar conductor por ID", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Éxito" } } },
+      "put": {
+        "tags": ["Conductores"],
+        "summary": "Actualizar conductor",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "numero_de_licencia": { "type": "string", "example": "LIC-PUE-98765-MOD" },
+                  "id_usuario": { "type": "integer", "example": 2 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Conductor actualizado" } }
+      },
+      "delete": { "tags": ["Conductores"], "summary": "Eliminar conductor", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Conductor eliminado" } } }
+    },
+    "/api/pasajero": {
+      "get": { "tags": ["Pasajeros"], "summary": "Obtener pasajeros", "responses": { "200": { "description": "Éxito" } } },
+      "post": {
+        "tags": ["Pasajeros"],
+        "summary": "Crear un nuevo pasajero",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ubicacion_actual": { "type": "string", "example": "Av. Juárez #123" },
+                  "id_usuario": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Pasajero creado" } }
+      }
+    },
+    "/api/pasajero/{id}": {
+      "get": { "tags": ["Pasajeros"], "summary": "Buscar pasajero por ID", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Éxito" } } },
+      "put": {
+        "tags": ["Pasajeros"],
+        "summary": "Actualizar pasajero",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ubicacion_actual": { "type": "string", "example": "Calle 5 de Mayo #45" },
+                  "id_usuario": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Pasajero actualizado" } }
+      },
+      "delete": { "tags": ["Pasajeros"], "summary": "Eliminar pasajero", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Pasajero eliminado" } } }
+    },
+    "/api/vehiculo": {
+      "get": { "tags": ["Vehículos"], "summary": "Obtener vehículos", "responses": { "200": { "description": "Éxito" } } },
+      "post": {
+        "tags": ["Vehículos"],
+        "summary": "Crear un nuevo vehículo",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "marca": { "type": "string", "example": "Nissan" },
+                  "modelo": { "type": "string", "example": "Versa" },
+                  "anio": { "type": "integer", "example": 2020 },
+                  "placas": { "type": "string", "example": "XYZ-123-A" },
+                  "color": { "type": "string", "example": "Gris" },
+                  "capacidad": { "type": "integer", "example": 4 },
+                  "id_conductor": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Vehículo creado" } }
+      }
+    },
+    "/api/vehiculo/{id}": {
+      "get": { "tags": ["Vehículos"], "summary": "Buscar vehículo por ID", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Éxito" } } },
+      "put": {
+        "tags": ["Vehículos"],
+        "summary": "Actualizar vehículo",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "marca": { "type": "string", "example": "Nissan" },
+                  "modelo": { "type": "string", "example": "Sentra" },
+                  "anio": { "type": "integer", "example": 2022 },
+                  "placas": { "type": "string", "example": "XYZ-123-A" },
+                  "color": { "type": "string", "example": "Negro" },
+                  "capacidad": { "type": "integer", "example": 4 },
+                  "id_conductor": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Vehículo actualizado" } }
+      },
+      "delete": { "tags": ["Vehículos"], "summary": "Eliminar vehículo", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Vehículo eliminado" } } }
+    },
+    "/api/viaje": {
+      "get": { "tags": ["Viajes"], "summary": "Obtener viajes", "responses": { "200": { "description": "Éxito" } } },
+      "post": {
+        "tags": ["Viajes"],
+        "summary": "Crear un nuevo viaje",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "origen": { "type": "string", "example": "Centro Histórico" },
+                  "destino": { "type": "string", "example": "Campus Universitario" },
+                  "fecha_y_hora": { "type": "string", "format": "date-time", "example": "2026-07-20 07:15:00" },
+                  "precio": { "type": "number", "example": 25.00 },
+                  "lugares_disponibles": { "type": "integer", "example": 3 },
+                  "id_conductor": { "type": "integer", "example": 1 },
+                  "id_estado": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Viaje creado" } }
+      }
+    },
+    "/api/viaje/{id}": {
+      "get": { "tags": ["Viajes"], "summary": "Buscar viaje por ID", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Éxito" } } },
+      "put": {
+        "tags": ["Viajes"],
+        "summary": "Actualizar viaje",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "origen": { "type": "string", "example": "Centro Histórico" },
+                  "destino": { "type": "string", "example": "Campus Universitario" },
+                  "fecha_y_hora": { "type": "string", "format": "date-time", "example": "2026-07-20 08:00:00" },
+                  "precio": { "type": "number", "example": 30.00 },
+                  "lugares_disponibles": { "type": "integer", "example": 2 },
+                  "id_conductor": { "type": "integer", "example": 1 },
+                  "id_estado": { "type": "integer", "example": 2 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Viaje actualizado" } }
+      },
+      "delete": { "tags": ["Viajes"], "summary": "Eliminar viaje", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Viaje eliminado" } } }
+    },
+    "/api/estado": {
+      "get": { "tags": ["Estado"], "summary": "Obtener estados", "responses": { "200": { "description": "Éxito" } } },
+      "post": {
+        "tags": ["Estado"],
+        "summary": "Crear un nuevo estado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "descripcion": { "type": "string", "example": "Disponible" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Estado creado" } }
+      }
+    },
+    "/api/estado/{id}": {
+      "get": { "tags": ["Estado"], "summary": "Buscar estado por ID", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Éxito" } } },
+      "put": {
+        "tags": ["Estado"],
+        "summary": "Actualizar estado",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "descripcion": { "type": "string", "example": "En curso" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Estado actualizado" } }
+      },
+      "delete": { "tags": ["Estado"], "summary": "Eliminar estado", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Estado eliminado" } } }
+    },
+    "/api/solicitud": {
+      "get": { "tags": ["Solicitudes"], "summary": "Obtener solicitudes", "responses": { "200": { "description": "Éxito" } } },
+      "post": {
+        "tags": ["Solicitudes"],
+        "summary": "Crear una nueva solicitud",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id_viaje": { "type": "integer", "example": 1 },
+                  "id_pasajero": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Solicitud creada" } }
+      }
+    },
+    "/api/solicitud/{id}": {
+      "get": { "tags": ["Solicitudes"], "summary": "Buscar solicitud por ID", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Éxito" } } },
+      "put": {
+        "tags": ["Solicitudes"],
+        "summary": "Actualizar solicitud",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id_viaje": { "type": "integer", "example": 1 },
+                  "id_pasajero": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Solicitud actualizada" } }
+      },
+      "delete": { "tags": ["Solicitudes"], "summary": "Eliminar solicitud", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Solicitud eliminada" } } }
+    },
+    "/api/finalizar-viaje": {
+      "get": { "tags": ["Finalizar Viaje"], "summary": "Obtener viajes finalizados", "responses": { "200": { "description": "Éxito" } } },
+      "post": {
+        "tags": ["Finalizar Viaje"],
+        "summary": "Crear un registro de viaje finalizado",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pago": { "type": "number", "example": 25.00 },
+                  "id_viaje": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Viaje finalizado registrado" } }
+      }
+    },
+    "/api/finalizar-viaje/{id}": {
+      "get": { "tags": ["Finalizar Viaje"], "summary": "Buscar viaje finalizado por ID", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Éxito" } } },
+      "put": {
+        "tags": ["Finalizar Viaje"],
+        "summary": "Actualizar viaje finalizado",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pago": { "type": "number", "example": 30.00 },
+                  "id_viaje": { "type": "integer", "example": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Viaje finalizado actualizado" } }
+      },
+      "delete": { "tags": ["Finalizar Viaje"], "summary": "Eliminar registro de viaje finalizado", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }], "responses": { "200": { "description": "Registro eliminado" } } }
+    }
+  }
+}
